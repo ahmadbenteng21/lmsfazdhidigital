@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: learnhub-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: learnhub
+      POSTGRES_PASSWORD: learnhub_password
+      POSTGRES_DB: learnhub
+    volumes:
+      - learnhub_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  learnhub_postgres_data:
